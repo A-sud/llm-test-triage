@@ -1,0 +1,50 @@
+{
+  "node_src": "class Node:\n    def __init__(self, value=None, successor=None, successors=[], predecessors=[], incoming_nodes=[], outgoing_nodes=[]):\n        self.value = value\n        self.successor = successor\n        self.successors = successors\n        self.predecessors = predecessors\n        self.incoming_nodes = incoming_nodes\n        self.outgoing_nodes = outgoing_nodes\n\n    def successor(self):\n        return self.successor\n\n    def successors(self):\n        return self.successors\n\n    def predecessors(self):\n        return self.predecessors\n\n",
+  "programs": [
+    {
+      "name": "bitcount",
+      "func": "bitcount",
+      "signature": "def bitcount(n):",
+      "spec": "Bitcount\nbitcount\n\n\nInput:\n    n: a nonnegative int\n\nOutput:\n    The number of 1-bits in the binary encoding of n\n\nExamples:\n    >>> bitcount(127)\n    7\n    >>> bitcount(128)\n    1",
+      "code_only": "def bitcount(n):\n    count = 0\n    while n:\n        n ^= n - 1\n        count += 1\n    return count\n",
+      "uses_node": false,
+      "spec_missing": false
+    },
+    {
+      "name": "breadth_first_search",
+      "func": "breadth_first_search",
+      "signature": "def breadth_first_search(startnode, goalnode):",
+      "spec": "Breadth-First Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode",
+      "code_only": "from collections import deque as Queue\n\ndef breadth_first_search(startnode, goalnode):\n    queue = Queue()\n    queue.append(startnode)\n\n    nodesseen = set()\n    nodesseen.add(startnode)\n\n    while True:\n        node = queue.popleft()\n\n        if node is goalnode:\n            return True\n        else:\n            queue.extend(node for node in node.successors if node not in nodesseen)\n            nodesseen.update(node.successors)\n\n    return False\n",
+      "uses_node": true,
+      "spec_missing": false
+    },
+    {
+      "name": "flatten",
+      "func": "flatten",
+      "signature": "def flatten(arr):",
+      "spec": "Flatten\n\nFlattens a nested list data structure into a single list.\n\n\nInput:\n    arr: A list\n\nPrecondition:\n    The input has no list containment cycles\n\nOutput:\n    A generator for the input's non-list objects\n\nExample:\n    >>> list(flatten([[1, [], [2, 3]], [[4]], 5]))\n    [1, 2, 3, 4, 5]",
+      "code_only": "def flatten(arr):\n    for x in arr:\n        if isinstance(x, list):\n            for y in flatten(x):\n                yield y\n        else:\n            yield flatten(x)\n",
+      "uses_node": false,
+      "spec_missing": false
+    },
+    {
+      "name": "gcd",
+      "func": "gcd",
+      "signature": "def gcd(a, b):",
+      "spec": "Input:\n    a: A nonnegative int\n    b: A nonnegative int\n\n\nGreatest Common Divisor\n\nPrecondition:\n    isinstance(a, int) and isinstance(b, int)\n\nOutput:\n    The greatest int that divides evenly into a and b\n\nExample:\n    >>> gcd(35, 21)\n    7",
+      "code_only": "def gcd(a, b):\n    if b == 0:\n        return a\n    else:\n        return gcd(a % b, b)\n",
+      "uses_node": false,
+      "spec_missing": false
+    },
+    {
+      "name": "quicksort",
+      "func": "quicksort",
+      "signature": "def quicksort(arr):",
+      "spec": "QuickSort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order",
+      "code_only": "def quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    return lesser + [pivot] + greater\n",
+      "uses_node": false,
+      "spec_missing": false
+    }
+  ]
+}

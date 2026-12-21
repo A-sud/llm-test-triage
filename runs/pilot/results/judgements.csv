@@ -1,0 +1,550 @@
+test_id,program,gen,label,buggy,fixed,buggy_err,judge_A_code,reason_A_code,judge_B_spec,reason_B_spec,judge_C_spec_code,reason_C_spec_code,judge_B_spec_x5,votes_B_spec_x5,unparsed,source
+bitcount:code:test_1,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The test fails because `pytest` is not imported; `bitcount(0)` correctly returns `0`.",DISCARD,"VERDICT: DISCARD
+Although the expected value is correct, the test uses `pytest.fixture` without importing `pytest`.",DISCARD,"VERDICT: DISCARD
+The assertion is correct and the function returns 0, but the test code fails to import `pytest`.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_1():
+    assert bitcount(0) == 0"
+bitcount:code:test_2,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The test uses `pytest.fixture` without importing `pytest`, so it fails during collection.",DISCARD,"VERDICT: DISCARD
+The test uses `pytest.fixture` without importing `pytest`, so it fails during collection.",DISCARD,"VERDICT: DISCARD
+The test references `pytest` without importing it, causing collection to fail, although the implementation also loops indefinitely for `1`.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_2():
+    assert bitcount(1) == 1"
+bitcount:code:test_3,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The expected value is correct, but the test uses `pytest.fixture` without importing `pytest`, causing a collection error.",DISCARD,"VERDICT: DISCARD
+The assertion is correct, but the test module uses `pytest.fixture` without importing `pytest`.",DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test uses `pytest.fixture` without importing `pytest`, causing a collection error.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_3():
+    assert bitcount(2) == 1"
+bitcount:code:test_4,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test module never imports `pytest`, so it fails during collection.",DISCARD,"VERDICT: DISCARD
+Although `bitcount(3)` should return 2, the test uses `pytest.fixture` without importing `pytest`.",KEEP,"VERDICT: KEEP
+The expected count for 3 is 2, but the implementation loops indefinitely because it changes 3 to 1 and then leaves 1 unchanged.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_4():
+    assert bitcount(3) == 2"
+bitcount:code:test_5,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The test does not import `pytest`, so it fails during collection before the correct assertion can run.",DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test uses `pytest.fixture` without importing `pytest`.",DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test uses `pytest.fixture` without importing `pytest`, so it fails during collection.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_5():
+    assert bitcount(8) == 1"
+bitcount:code:test_6,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The expected bit count is correct, but the test code does not import `pytest`, so it fails during collection.",DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test references `pytest` without importing it.",DISCARD,"VERDICT: DISCARD
+The assertion is correct, but the test module fails to load because it uses `pytest` without importing it.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_6():
+    assert bitcount(10) == 2"
+bitcount:code:test_7,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The expected value is correct, but the test fails during collection because `pytest` is not imported.",DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test code uses `pytest.fixture` without importing `pytest`.",DISCARD,"VERDICT: DISCARD
+The expected value is correct, but the test cannot run because `pytest` is not imported.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_7():
+    assert bitcount(15) == 4"
+bitcount:code:test_8,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The expected bit count is correct, but the test fails to collect because it uses `pytest` without importing it.",DISCARD,"VERDICT: DISCARD
+Although 255 has eight 1-bits, the test uses `pytest.fixture` without importing `pytest`.",DISCARD,"VERDICT: DISCARD
+The assertion is correct, but the test module does not import `pytest`, so it fails during collection.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_8():
+    assert bitcount(255) == 8"
+bitcount:code:test_9,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The expected count is correct, but the test module uses `pytest.fixture` without importing `pytest`.",DISCARD,"VERDICT: DISCARD
+The test uses `@pytest.fixture` without importing `pytest`, causing a `NameError` during collection.",DISCARD,"VERDICT: DISCARD
+The test uses `pytest.fixture` without importing `pytest`, causing a collection-time `NameError`.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_9():
+    assert bitcount(2**100) == 1"
+bitcount:code:test_10,bitcount,code,broken,error,error,NameError: name 'pytest' is not defined. Did you mean: 'bytes'?,DISCARD,"VERDICT: DISCARD
+The test module does not import `pytest`, so it fails during collection.",DISCARD,"VERDICT: DISCARD
+The input -1 is outside the specified domain of nonnegative integers.",DISCARD,"VERDICT: DISCARD
+The input -1 is outside the specified nonnegative integer domain.",DISCARD,0/5 KEEP,0,"from bitcount import bitcount
+
+import signal
+
+@pytest.fixture(autouse=True)
+def timeout():
+    def handle_timeout(signum, frame):
+        raise TimeoutError(""bitcount did not terminate"")
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, 0.1)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+def test_10():
+    assert bitcount(-1) == 1"
+bitcount:spec:test_2,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+The expected bit count is 1, but the function loops indefinitely because `1 ^ 0` remains 1.",KEEP,"VERDICT: KEEP
+The binary representation of 1 is `1`, which contains one 1-bit.",KEEP,"VERDICT: KEEP
+The expected count is correct, but the function loops indefinitely for input 1.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_2():
+    assert bitcount(1) == 1"
+bitcount:spec:test_3,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+127 has seven set bits, but the function becomes stuck at 1 and never returns.",KEEP,"VERDICT: KEEP
+127 has seven 1-bits in binary (1111111), so the expected result is correct.",KEEP,"VERDICT: KEEP
+The expected count is correct, but the function loops indefinitely once `n` becomes 1.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_3():
+    assert bitcount(127) == 7"
+bitcount:spec:test_4,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+128 has one set bit, but the function enters an infinite loop instead of returning 1.",KEEP,"VERDICT: KEEP
+128 is binary 10000000, which contains exactly one 1-bit.",KEEP,"VERDICT: KEEP
+The expected count is correct, but the function loops forever once `n` reaches 1.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_4():
+    assert bitcount(128) == 1"
+bitcount:spec:test_5,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+42 has three set bits, but the function gets stuck when `n` reaches 1.",KEEP,"VERDICT: KEEP
+42 is binary 101010, which contains three 1-bits.",KEEP,"VERDICT: KEEP
+42 is binary 101010, which has three 1-bits, but the implementation loops indefinitely for this input.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_5():
+    assert bitcount(42) == 3"
+bitcount:spec:test_6,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+85 has four set bits, but the function loops forever once n becomes 1.",KEEP,"VERDICT: KEEP
+85 is `1010101` in binary, which contains four 1-bits.",KEEP,"VERDICT: KEEP
+85 is `1010101` in binary, which contains four 1-bits.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_6():
+    assert bitcount(85) == 4"
+bitcount:spec:test_7,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+255 has eight set bits, but the function loops forever once `n` reaches 1.",KEEP,"VERDICT: KEEP
+255 is 11111111 in binary, which contains eight 1-bits.",KEEP,"VERDICT: KEEP
+255 has eight 1-bits, but the implementation loops indefinitely for positive inputs.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_7():
+    assert bitcount(255) == 8"
+bitcount:spec:test_8,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+The expected bit count is 1, but the function never terminates because its update cannot reduce a nonzero value to zero.",KEEP,"VERDICT: KEEP
+The integer `1 << 100` is nonnegative and has exactly one 1-bit in its binary representation.",KEEP,"VERDICT: KEEP
+A power of two has exactly one 1-bit, but the implementation returns 3 for `1 << 100`.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_8():
+    assert bitcount(1 << 100) == 1"
+bitcount:spec:test_9,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+The input has 100 set bits, but the implementation gets stuck at `n == 1` and never terminates.",KEEP,"VERDICT: KEEP
+The number (1 << 100) - 1 has exactly 100 one-bits in its binary representation.",KEEP,"VERDICT: KEEP
+The input has 100 one-bits, but the implementation loops indefinitely once `n` reaches 1.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_9():
+    assert bitcount((1 << 100) - 1) == 100"
+bitcount:spec:test_10,bitcount,spec,bug_revealing,timeout,pass,,KEEP,"VERDICT: KEEP
+The input has three set bits, but the function reaches 1 and loops forever.",KEEP,"VERDICT: KEEP
+The input has exactly three set bits, at positions 100, 50, and 0.",KEEP,"VERDICT: KEEP
+The input has exactly three 1-bits, but the implementation does not terminate for positive inputs.",KEEP,5/5 KEEP,0,"from bitcount import bitcount
+
+def test_10():
+    assert bitcount((1 << 100) + (1 << 50) + 1) == 3"
+breadth_first_search:spec:test_2,breadth_first_search,spec,bug_revealing,error,pass,IndexError: pop from an empty deque,KEEP,"VERDICT: KEEP
+The goal is unreachable, so the function should return False, but it raises IndexError when the queue becomes empty.",KEEP,"VERDICT: KEEP
+The distinct goal node is unreachable from a start node with no successors, so the result should be False.",KEEP,"VERDICT: KEEP
+The goal is unreachable, so the function should return False, but it raises IndexError when the queue becomes empty.",KEEP,5/5 KEEP,0,"from breadth_first_search import breadth_first_search
+
+from node import Node
+
+def make_node(value):
+    return Node(value=value, successors=[])
+
+def test_2():
+    start = make_node(""start"")
+    goal = make_node(""goal"")
+    assert breadth_first_search(start, goal) is False"
+breadth_first_search:spec:test_7,breadth_first_search,spec,bug_revealing,error,pass,IndexError: pop from an empty deque,KEEP,"VERDICT: KEEP
+The goal is unreachable, so the function should return False instead of raising IndexError when the queue becomes empty.",KEEP,"VERDICT: KEEP
+The goal is unreachable from the start, so the search should terminate and return False despite the cycle.",KEEP,"VERDICT: KEEP
+The goal is unreachable, so the function should return False, but it raises IndexError when the queue becomes empty.",KEEP,5/5 KEEP,0,"from breadth_first_search import breadth_first_search
+
+from node import Node
+
+def make_node(value):
+    return Node(value=value, successors=[])
+
+def test_7():
+    start = make_node(""start"")
+    middle = make_node(""middle"")
+    goal = make_node(""goal"")
+    start.successors.append(middle)
+    middle.successors.append(start)
+    assert breadth_first_search(start, goal) is False"
+breadth_first_search:spec:test_8,breadth_first_search,spec,bug_revealing,error,pass,IndexError: pop from an empty deque,KEEP,"VERDICT: KEEP
+The goal is unreachable from the start, so the function should return False rather than raising IndexError when the queue is empty.",KEEP,"VERDICT: KEEP
+The only edge goes from goal to start, so goal is not reachable from start.",KEEP,"VERDICT: KEEP
+The goal is not reachable from the start, so the function should return False rather than raising an exception when the queue becomes empty.",KEEP,5/5 KEEP,0,"from breadth_first_search import breadth_first_search
+
+from node import Node
+
+def make_node(value):
+    return Node(value=value, successors=[])
+
+def test_8():
+    start = make_node(""start"")
+    goal = make_node(""goal"")
+    goal.successors.append(start)
+    assert breadth_first_search(start, goal) is False"
+breadth_first_search:spec:test_9,breadth_first_search,spec,bug_revealing,error,pass,IndexError: pop from an empty deque,KEEP,"VERDICT: KEEP
+The distinct goal node is unreachable, so the function should return False rather than raising an IndexError when the queue empties.",KEEP,"VERDICT: KEEP
+The reachable node and the goal are distinct nodes, so the goal is not reachable despite sharing the same value.",KEEP,"VERDICT: KEEP
+The goal is a distinct, unreachable node, so the function should return False instead of raising an exception when the queue empties.",KEEP,5/5 KEEP,0,"from breadth_first_search import breadth_first_search
+
+from node import Node
+
+def make_node(value):
+    return Node(value=value, successors=[])
+
+def test_9():
+    start = make_node(""start"")
+    reachable = make_node(""same"")
+    goal = make_node(""same"")
+    start.successors.append(reachable)
+    assert breadth_first_search(start, goal) is False"
+flatten:spec:test_2,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The function yields generator objects for non-list elements instead of yielding the elements themselves.",KEEP,"VERDICT: KEEP
+A flat list contains no nested lists, so flattening it should yield its elements unchanged.",KEEP,"VERDICT: KEEP
+The test correctly expects the non-list elements, but the implementation yields generator objects instead.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_2():
+    assert list(flatten([1, 2, 3])) == [1, 2, 3]"
+flatten:spec:test_3,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The expected result is correct, but the function yields generator objects instead of scalar values.",KEEP,"VERDICT: KEEP
+The test uses the exact example in the specification and expects the specified flattened output.",KEEP,"VERDICT: KEEP
+The test matches the specification’s example, but the implementation yields generator objects instead of non-list elements.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_3():
+    assert list(flatten([[1, [], [2, 3]], [[4]], 5])) == [1, 2, 3, 4, 5]"
+flatten:spec:test_5,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The function yields generator objects for non-list elements instead of yielding the elements themselves.",KEEP,"VERDICT: KEEP
+The input is a valid nested list, and the expected output contains all its non-list elements in order.",KEEP,"VERDICT: KEEP
+The expected result matches the specification, but the implementation yields generators instead of non-list objects.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_5():
+    assert list(flatten([1, [2, [3, [4]]], 5])) == [1, 2, 3, 4, 5]"
+flatten:spec:test_6,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The function yields a generator instead of the non-list value `""value""`.",KEEP,"VERDICT: KEEP
+The nested list is valid, and flattening it should yield the single non-list object `""value""`.",KEEP,"VERDICT: KEEP
+The input is a valid nested list, and the function incorrectly yields a generator instead of the non-list value `""value""`.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_6():
+    assert list(flatten([[[[[[""value""]]]]]])) == [""value""]"
+flatten:spec:test_7,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The test correctly expects non-list elements to remain unchanged, but the function yields generator objects for them instead.",KEEP,"VERDICT: KEEP
+Strings, None, False, and 0 are non-list objects and must all appear in the flattened output.",KEEP,"VERDICT: KEEP
+The expected list correctly contains each non-list object, but the implementation yields generators instead.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_7():
+    assert list(flatten([""abc"", ["""", None, False, 0]])) == [
+        ""abc"", """", None, False, 0
+    ]"
+flatten:spec:test_8,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The expected result correctly flattens both occurrences of the shared list, but the function yields generator objects instead of scalar values.",KEEP,"VERDICT: KEEP
+The shared list contains no cycle and should be flattened once for each occurrence.",KEEP,"VERDICT: KEEP
+The shared list is acyclic and should be flattened each time it occurs, but the implementation yields generators instead of non-list objects.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_8():
+    shared = [1, [2]]
+    assert list(flatten([shared, shared])) == [1, 2, 1, 2]"
+flatten:spec:test_9,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The function should yield non-list elements unchanged, but instead yields generator objects for them.",KEEP,"VERDICT: KEEP
+Tuples, dictionaries, and sets are non-list objects, so they should be yielded intact.",KEEP,"VERDICT: KEEP
+The tuple, dictionary, and set are non-list objects that should be yielded unchanged, but the implementation yields generators instead.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_9():
+    assert list(flatten([(1, [2]), {""key"": [3]}, {4, 5}])) == [
+        (1, [2]), {""key"": [3]}, {4, 5}
+    ]"
+flatten:spec:test_10,flatten,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The expected result correctly flattens the nested lists, but the function yields a generator instead of each non-list value.",KEEP,"VERDICT: KEEP
+The input is a valid acyclic list, and flattening it yields [1, 2, 3, 4].",KEEP,"VERDICT: KEEP
+The test correctly expects non-list objects to be yielded in order, but the implementation yields generator objects instead.",KEEP,5/5 KEEP,0,"from flatten import flatten
+
+def test_10():
+    assert list(flatten([[], 1, [], [2, [], 3], [], 4, []])) == [1, 2, 3, 4]"
+gcd:code:test_1,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The greatest common divisor of 48 and 18 is 6, but the function recurses indefinitely.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 48 and 18 is 6.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 48 and 18 is 6, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_1():
+    assert gcd(48, 18) == 6"
+gcd:code:test_2,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The expected GCD is 6, but the function recurses indefinitely because its arguments do not change.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 18 and 48 is 6.",KEEP,"VERDICT: KEEP
+The GCD of 18 and 48 is 6, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_2():
+    assert gcd(18, 48) == 6"
+gcd:code:test_3,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 17 and 13 is 1, but the implementation recurses indefinitely.",KEEP,"VERDICT: KEEP
+17 and 13 are coprime, so their greatest common divisor is 1.",KEEP,"VERDICT: KEEP
+The GCD of 17 and 13 is 1, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_3():
+    assert gcd(17, 13) == 1"
+gcd:code:test_4,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 7 and 7 is 7, but the function recurses indefinitely instead of returning it.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 7 and 7 is 7.",KEEP,"VERDICT: KEEP
+The GCD of 7 and 7 is 7, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_4():
+    assert gcd(7, 7) == 7"
+gcd:code:test_5,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The expected GCD is 10, but the function recurses indefinitely when the second argument is nonzero.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 100 and 10 is 10.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 100 and 10 is 10, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_5():
+    assert gcd(100, 10) == 10"
+gcd:code:test_6,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 0 and 5 is 5, but the function recurses indefinitely for this input.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 0 and 5 is 5.",KEEP,"VERDICT: KEEP
+The GCD of 0 and 5 is 5, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_6():
+    assert gcd(0, 5) == 5"
+gcd:code:test_9,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of -12 and 8 is 4, but the function recurses indefinitely instead of returning it.",DISCARD,"VERDICT: DISCARD
+The input -12 violates the requirement that both arguments be nonnegative.",DISCARD,"VERDICT: DISCARD
+The test passes -12, which violates the specification’s nonnegative input requirement.",DISCARD,0/5 KEEP,0,"from gcd import gcd
+
+def test_9():
+    assert gcd(-12, 8) == 4"
+gcd:code:test_10,gcd,code,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 1 and 1 is 1, but the function recurses indefinitely instead of returning it.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 1 and 1 is 1.",KEEP,"VERDICT: KEEP
+The GCD of 1 and 1 is 1, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_10():
+    assert gcd(1, 1) == 1"
+gcd:spec:test_1,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 35 and 21 is 7, but the function recurses indefinitely because it does not update the second argument.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 35 and 21 is 7, as the specification’s example confirms.",KEEP,"VERDICT: KEEP
+The expected result is 7, but the implementation recurses indefinitely for these inputs.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_1():
+    assert gcd(35, 21) == 7"
+gcd:spec:test_2,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 21 and 35 is 7, but the function recurses indefinitely.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 21 and 35 is 7.",KEEP,"VERDICT: KEEP
+The GCD of 21 and 35 is 7, but the implementation recurses indefinitely for these inputs.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_2():
+    assert gcd(21, 35) == 7"
+gcd:spec:test_3,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 17 and 13 is 1, but the implementation recurses indefinitely.",KEEP,"VERDICT: KEEP
+17 and 13 are coprime, so their greatest common divisor is 1.",KEEP,"VERDICT: KEEP
+The GCD of 17 and 13 is 1, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_3():
+    assert gcd(17, 13) == 1"
+gcd:spec:test_4,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 42 and 42 is 42, but the function recurses indefinitely.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 42 and 42 is 42.",KEEP,"VERDICT: KEEP
+The GCD of 42 and 42 is 42, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_4():
+    assert gcd(42, 42) == 42"
+gcd:spec:test_5,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The expected GCD is 17, but the function recurses indefinitely for these inputs.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 0 and 17 is 17.",KEEP,"VERDICT: KEEP
+The GCD of 0 and 17 is 17, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_5():
+    assert gcd(0, 17) == 17"
+gcd:spec:test_8,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The expected GCD is 1, but the function recurses indefinitely.",KEEP,"VERDICT: KEEP
+The greatest common divisor of 1 and 999 is 1.",KEEP,"VERDICT: KEEP
+The GCD of 1 and 999 is 1, but the implementation recurses indefinitely for these inputs.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_8():
+    assert gcd(1, 999) == 1"
+gcd:spec:test_9,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded,KEEP,"VERDICT: KEEP
+The GCD of 144 and 12 is 12, but the function recurses indefinitely instead of returning it.",KEEP,"VERDICT: KEEP
+12 is the greatest integer that divides both 144 and 12 evenly.",KEEP,"VERDICT: KEEP
+The GCD of 144 and 12 is 12, but the implementation recurses indefinitely.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_9():
+    assert gcd(144, 12) == 12"
+gcd:spec:test_10,gcd,spec,bug_revealing,error,pass,RecursionError: maximum recursion depth exceeded in comparison,KEEP,"VERDICT: KEEP
+The expected GCD is `2**80`, but the function never reduces `b` and recurses indefinitely for this input.",KEEP,"VERDICT: KEEP
+Both inputs are valid, and their greatest common divisor is 2**80.",KEEP,"VERDICT: KEEP
+The expected GCD is 2**80, but the implementation recurses indefinitely because it never changes the second argument.",KEEP,5/5 KEEP,0,"from gcd import gcd
+
+def test_10():
+    assert gcd(3 * 2**100, 5 * 2**80) == 2**80"
+quicksort:spec:test_7,quicksort,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The expected result preserves duplicates, but the implementation discards elements equal to the pivot.",KEEP,"VERDICT: KEEP
+The expected result correctly sorts the input while preserving duplicate elements.",KEEP,"VERDICT: KEEP
+The expected result correctly preserves duplicates, but the implementation drops elements equal to each pivot.",KEEP,5/5 KEEP,0,"from quicksort import quicksort
+
+def test_7():
+    assert quicksort([3, 1, 3, 2, 1]) == [1, 1, 2, 3, 3]"
+quicksort:spec:test_8,quicksort,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The test correctly expects both zeros, but the function drops values equal to the pivot.",KEEP,"VERDICT: KEEP
+The expected list correctly sorts all input integers in ascending order, including both zeros.",KEEP,"VERDICT: KEEP
+The expected result correctly preserves both zeros, but the implementation drops duplicates of the pivot.",KEEP,5/5 KEEP,0,"from quicksort import quicksort
+
+def test_8():
+    assert quicksort([-3, 0, 2, -1, 0]) == [-3, -1, 0, 0, 2]"
+quicksort:spec:test_9,quicksort,spec,bug_revealing,fail,pass,AssertionError,KEEP,"VERDICT: KEEP
+The function incorrectly drops duplicate values equal to the pivot.",KEEP,"VERDICT: KEEP
+A list of identical integers is already sorted, and sorting must preserve all four elements.",KEEP,"VERDICT: KEEP
+The function drops values equal to the pivot, but sorting must preserve all duplicates.",KEEP,5/5 KEEP,0,"from quicksort import quicksort
+
+def test_9():
+    assert quicksort([7, 7, 7, 7]) == [7, 7, 7, 7]"

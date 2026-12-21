@@ -1,0 +1,20 @@
+# Secrets: never upload
+settings.env
+*.env
+
+# Python virtual environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# QuixBugs is someone else's repository: link to it in the README instead
+QuixBugs/
+
+# Large cache of raw model responses (will be attached to the v1.0 release instead)
+llm_cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
